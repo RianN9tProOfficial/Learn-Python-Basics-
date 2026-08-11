@@ -1,0 +1,5593 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PyLearn — Learn Python</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: #fff;
+    color: #171717;
+
+    line-height: 1.7;
+    font-size: 15px;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --nav-height: 64px;
+    --sidebar-width: 260px;
+
+    --border: #e8e8e8;
+    --border-dark: #d5d5d5;
+
+    --text: #171717;
+    --muted: #6b6b6b;
+    --light: #999;
+
+    --surface: #fafafa;
+    --surface-2: #f5f5f5;
+
+    --content-width: 850px;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: var(--nav-height);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 26px;
+
+    background: #fff;
+
+    border-bottom: 1px solid var(--border);
+
+    z-index: 1000;
+}
+
+.logo {
+
+    width: var(--sidebar-width);
+
+    flex-shrink: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: #999;
+}
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+
+    gap: 26px;
+}
+
+.nav-links a {
+
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #111;
+}
+
+.nav-right {
+
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.search {
+
+    height: 36px;
+
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #777;
+
+    background: #fafafa;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+}
+
+.search:hover {
+    border-color: var(--border-dark);
+}
+
+.search kbd {
+
+    padding: 2px 5px;
+
+    color: #999;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 4px;
+
+    font-size: 10px;
+}
+
+.github {
+
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 13px;
+
+    color: #fff;
+
+    background: #171717;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: var(--nav-height);
+    left: 0;
+    bottom: 0;
+
+    width: var(--sidebar-width);
+
+    padding: 25px 17px 40px;
+
+    overflow-y: auto;
+
+    background: #fff;
+
+    border-right: 1px solid var(--border);
+
+    z-index: 900;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+
+    background: #ddd;
+
+    border-radius: 10px;
+}
+
+.group-title {
+
+    margin: 25px 9px 8px;
+
+    color: #999;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.group-title:first-child {
+    margin-top: 0;
+}
+
+.sidebar-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.sidebar button {
+
+    width: 100%;
+
+    padding: 7px 10px;
+
+    text-align: left;
+
+    color: #666;
+
+    background: transparent;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        background .15s,
+        color .15s;
+}
+
+.sidebar button:hover {
+
+    color: #111;
+
+    background: #f5f5f5;
+}
+
+.sidebar button.active {
+
+    color: #111;
+
+    background: #eeeeee;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+
+    min-height: 100vh;
+
+    margin-left: var(--sidebar-width);
+
+    padding-top: var(--nav-height);
+}
+
+.content {
+
+    width: min(
+        calc(100% - 90px),
+        var(--content-width)
+    );
+
+    margin: auto;
+
+    padding-top: 65px;
+    padding-bottom: 100px;
+}
+
+
+/* =========================================================
+   DOCUMENT PAGES
+========================================================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.eyebrow {
+
+    margin-bottom: 12px;
+
+    color: #999;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+}
+
+h1 {
+
+    margin-bottom: 18px;
+
+    font-size: 48px;
+
+    line-height: 1.08;
+
+    letter-spacing: -2.4px;
+}
+
+h2 {
+
+    margin-top: 48px;
+    margin-bottom: 15px;
+
+    font-size: 25px;
+
+    line-height: 1.25;
+
+    letter-spacing: -.7px;
+}
+
+h3 {
+
+    margin-top: 32px;
+    margin-bottom: 10px;
+
+    font-size: 18px;
+}
+
+p {
+
+    margin-bottom: 17px;
+
+    color: #555;
+
+    font-size: 15px;
+}
+
+.lead {
+
+    max-width: 700px;
+
+    margin-bottom: 34px;
+
+    color: #666;
+
+    font-size: 18px;
+
+    line-height: 1.65;
+}
+
+strong {
+    color: #222;
+}
+
+
+/* =========================================================
+   LISTS
+========================================================= */
+
+ul,
+ol {
+
+    margin: 18px 0 25px;
+
+    padding-left: 25px;
+
+    color: #555;
+}
+
+li {
+    margin: 7px 0;
+}
+
+
+/* =========================================================
+   CODE
+========================================================= */
+
+pre {
+
+    margin: 20px 0 25px;
+
+    padding: 19px 20px;
+
+    overflow-x: auto;
+
+    background: #f7f7f7;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    line-height: 1.7;
+}
+
+pre code {
+
+    color: #222;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 13px;
+}
+
+code {
+
+    padding: 2px 5px;
+
+    color: #333;
+
+    background: #f1f1f1;
+
+    border: 1px solid #e6e6e6;
+
+    border-radius: 4px;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: .88em;
+}
+
+
+/* =========================================================
+   INFO BOXES
+========================================================= */
+
+.note {
+
+    margin: 28px 0;
+
+    padding: 18px 20px;
+
+    background: #fafafa;
+
+    border-left: 3px solid #222;
+
+    border-radius: 0 7px 7px 0;
+}
+
+.note strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+}
+
+.note p {
+
+    margin: 0;
+
+    font-size: 14px;
+}
+
+.card {
+
+    margin: 28px 0;
+
+    padding: 20px;
+
+    background: #fafafa;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+}
+
+.card strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+.question {
+
+    margin: 25px 0;
+
+    padding: 18px 20px;
+
+    background: #fafafa;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+}
+
+.question-title {
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+    color: #222;
+}
+
+.answer {
+
+    margin-top: 10px;
+
+    color: #666;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PROJECT BOX
+========================================================= */
+
+.project {
+
+    margin: 30px 0;
+
+    padding: 23px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+}
+
+.project h3 {
+
+    margin-top: 0;
+
+    margin-bottom: 8px;
+}
+
+.project ul {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+.page-nav {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 70px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+}
+
+.page-nav button {
+
+    width: 200px;
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 12px 15px;
+
+    color: #555;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.page-nav button:hover {
+
+    color: #111;
+
+    background: #fafafa;
+
+    border-color: #ccc;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrap {
+
+    margin: 25px 0;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+th,
+td {
+
+    padding: 12px 14px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+
+    background: #fafafa;
+
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 750px) {
+
+    :root {
+        --nav-height: 60px;
+    }
+
+    .navbar {
+        padding: 0 16px;
+    }
+
+    .logo {
+        width: auto;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .github {
+        display: none;
+    }
+
+    .sidebar {
+
+        top: var(--nav-height);
+
+        width: 100%;
+
+        height: 54px;
+
+        padding: 7px 10px;
+
+        display: flex;
+
+        align-items: center;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        border-right: 0;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .group-title {
+        display: none;
+    }
+
+    .sidebar-group {
+
+        flex-direction: row;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar button {
+
+        width: auto;
+
+        white-space: nowrap;
+    }
+
+    main {
+
+        margin-left: 0;
+
+        padding-top:
+            calc(
+                var(--nav-height) + 54px
+            );
+    }
+
+    .content {
+
+        width: 100%;
+
+        padding:
+            45px 19px 70px;
+    }
+
+    h1 {
+
+        font-size: 38px;
+
+        letter-spacing: -1.7px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .lead {
+        font-size: 16px;
+    }
+
+    .page-nav button {
+        width: 50%;
+    }
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+
+    color: white;
+
+    background: #111;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =======================================================
+     NAVBAR
+======================================================= -->
+
+<header class="navbar">
+
+    <a
+        class="logo"
+        href="#"
+        onclick="showPage('intro'); return false;"
+    >
+        PyLearn<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a
+            href="#"
+            onclick="showPage('intro'); return false;"
+        >
+            Documentation
+        </a>
+
+        <a
+            href="#"
+            onclick="showPage('projects'); return false;"
+        >
+            Projects
+        </a>
+
+        <a
+            href="#"
+            onclick="showPage('practice'); return false;"
+        >
+            Practice
+        </a>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <button
+            class="search"
+            onclick="alert('Search can be added here.')"
+        >
+            ⌕ Search
+            <kbd>⌘ K</kbd>
+        </button>
+
+        <a class="github" href="#">
+            GitHub ↗
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =======================================================
+     SIDEBAR
+======================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="group-title">
+        PYTHON FUNDAMENTALS
+    </div>
+
+    <div class="sidebar-group">
+
+        <button
+            data-page="intro"
+            onclick="showPage('intro')"
+            class="active"
+        >
+            Introduction
+        </button>
+
+        <button
+            data-page="setup"
+            onclick="showPage('setup')"
+        >
+            Installation & Setup
+        </button>
+
+        <button
+            data-page="syntax"
+            onclick="showPage('syntax')"
+        >
+            Python Syntax
+        </button>
+
+        <button
+            data-page="comments"
+            onclick="showPage('comments')"
+        >
+            Comments & Formatting
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        CORE CONCEPTS
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="variables" onclick="showPage('variables')">
+            Variables
+        </button>
+
+        <button data-page="datatypes" onclick="showPage('datatypes')">
+            Data Types
+        </button>
+
+        <button data-page="conversion" onclick="showPage('conversion')">
+            Type Conversion
+        </button>
+
+        <button data-page="operators" onclick="showPage('operators')">
+            Operators
+        </button>
+
+        <button data-page="strings" onclick="showPage('strings')">
+            Strings
+        </button>
+
+        <button data-page="lists" onclick="showPage('lists')">
+            Lists
+        </button>
+
+        <button data-page="tuples" onclick="showPage('tuples')">
+            Tuples
+        </button>
+
+        <button data-page="dictionaries" onclick="showPage('dictionaries')">
+            Dictionaries
+        </button>
+
+        <button data-page="sets" onclick="showPage('sets')">
+            Sets
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        CONTROL FLOW
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="conditions" onclick="showPage('conditions')">
+            Conditions
+        </button>
+
+        <button data-page="match" onclick="showPage('match')">
+            Match
+        </button>
+
+        <button data-page="loops" onclick="showPage('loops')">
+            For Loops
+        </button>
+
+        <button data-page="while" onclick="showPage('while')">
+            While Loops
+        </button>
+
+        <button data-page="break" onclick="showPage('break')">
+            Break & Continue
+        </button>
+
+        <button data-page="comprehensions" onclick="showPage('comprehensions')">
+            Comprehensions
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        FUNCTIONS
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="functions" onclick="showPage('functions')">
+            Functions
+        </button>
+
+        <button data-page="parameters" onclick="showPage('parameters')">
+            Parameters
+        </button>
+
+        <button data-page="arguments" onclick="showPage('arguments')">
+            Arguments
+        </button>
+
+        <button data-page="return" onclick="showPage('return')">
+            Return Values
+        </button>
+
+        <button data-page="scope" onclick="showPage('scope')">
+            Scope
+        </button>
+
+        <button data-page="lambda" onclick="showPage('lambda')">
+            Lambda Functions
+        </button>
+
+        <button data-page="recursion" onclick="showPage('recursion')">
+            Recursion
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        DATA & FILES
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="files" onclick="showPage('files')">
+            File Handling
+        </button>
+
+        <button data-page="json" onclick="showPage('json')">
+            JSON
+        </button>
+
+        <button data-page="csv" onclick="showPage('csv')">
+            CSV
+        </button>
+
+        <button data-page="dates" onclick="showPage('dates')">
+            Dates & Time
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        ERROR HANDLING
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="exceptions" onclick="showPage('exceptions')">
+            Exceptions
+        </button>
+
+        <button data-page="try" onclick="showPage('try')">
+            Try / Except
+        </button>
+
+        <button data-page="finally" onclick="showPage('finally')">
+            Finally
+        </button>
+
+        <button data-page="custom-errors" onclick="showPage('custom-errors')">
+            Custom Exceptions
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        OBJECT-ORIENTED PYTHON
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="classes" onclick="showPage('classes')">
+            Classes
+        </button>
+
+        <button data-page="objects" onclick="showPage('objects')">
+            Objects
+        </button>
+
+        <button data-page="constructors" onclick="showPage('constructors')">
+            Constructors
+        </button>
+
+        <button data-page="inheritance" onclick="showPage('inheritance')">
+            Inheritance
+        </button>
+
+        <button data-page="encapsulation" onclick="showPage('encapsulation')">
+            Encapsulation
+        </button>
+
+        <button data-page="polymorphism" onclick="showPage('polymorphism')">
+            Polymorphism
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        ADVANCED
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="iterators" onclick="showPage('iterators')">
+            Iterators
+        </button>
+
+        <button data-page="generators" onclick="showPage('generators')">
+            Generators
+        </button>
+
+        <button data-page="decorators" onclick="showPage('decorators')">
+            Decorators
+        </button>
+
+        <button data-page="venv" onclick="showPage('venv')">
+            Virtual Environments
+        </button>
+
+        <button data-page="packages" onclick="showPage('packages')">
+            Packages
+        </button>
+
+        <button data-page="typehints" onclick="showPage('typehints')">
+            Type Hints
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        PROJECTS
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="projects" onclick="showPage('projects')">
+            Project Guide
+        </button>
+
+        <button data-page="calculator" onclick="showPage('calculator')">
+            Calculator
+        </button>
+
+        <button data-page="guessing" onclick="showPage('guessing')">
+            Number Guessing Game
+        </button>
+
+        <button data-page="quiz" onclick="showPage('quiz')">
+            Quiz Game
+        </button>
+
+        <button data-page="todo" onclick="showPage('todo')">
+            To-Do List
+        </button>
+
+        <button data-page="expense" onclick="showPage('expense')">
+            Expense Tracker
+        </button>
+
+        <button data-page="contacts" onclick="showPage('contacts')">
+            Contact Book
+        </button>
+
+        <button data-page="organizer" onclick="showPage('organizer')">
+            File Organizer
+        </button>
+
+        <button data-page="final-project" onclick="showPage('final-project')">
+            Final Project
+        </button>
+
+    </div>
+
+
+    <div class="group-title">
+        PRACTICE
+    </div>
+
+    <div class="sidebar-group">
+
+        <button data-page="practice" onclick="showPage('practice')">
+            Questions & Answers
+        </button>
+
+        <button data-page="challenges" onclick="showPage('challenges')">
+            Challenges
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =======================================================
+     MAIN CONTENT
+======================================================= -->
+
+<main>
+
+<div class="content">
+
+
+<!-- =======================================================
+     INTRODUCTION
+======================================================= -->
+
+<section id="intro" class="page active">
+
+<div class="eyebrow">
+PYTHON FUNDAMENTALS
+</div>
+
+<h1>Learn Python</h1>
+
+<p class="lead">
+A practical, structured guide to learning Python from your
+first line of code to building complete applications.
+</p>
+
+<div class="card">
+
+<strong>
+What this course covers
+</strong>
+
+<p>
+You'll learn Python syntax, variables, data structures,
+control flow, functions, files, exceptions, object-oriented
+programming, advanced concepts, and practical projects.
+</p>
+
+</div>
+
+<h2>Why Python?</h2>
+
+<p>
+Python is a general-purpose programming language known for
+its readable syntax and extensive ecosystem. It is used in
+automation, web development, data science, scientific
+computing, education, scripting, artificial intelligence,
+and many other areas.
+</p>
+
+<h2>How to use this documentation</h2>
+
+<p>
+Each topic is presented as its own page. Read the explanation,
+study the examples, then try the exercises without looking
+at the answers.
+</p>
+
+<ol>
+
+<li>Read the concept.</li>
+<li>Run the examples yourself.</li>
+<li>Change the examples.</li>
+<li>Try the exercises.</li>
+<li>Build the mini-project.</li>
+
+</ol>
+
+<div class="note">
+
+<strong>
+Important
+</strong>
+
+<p>
+You learn programming by writing programs. Don't just read
+the examples — copy them, modify them, break them, and fix
+them.
+</p>
+
+</div>
+
+<h2>Learning path</h2>
+
+<p>
+A good beginner path is:
+</p>
+
+<pre><code>Syntax
+  ↓
+Variables
+  ↓
+Data Types
+  ↓
+Collections
+  ↓
+Conditions
+  ↓
+Loops
+  ↓
+Functions
+  ↓
+Files & Exceptions
+  ↓
+Object-Oriented Programming
+  ↓
+Projects</code></pre>
+
+<div class="page-nav">
+
+<div></div>
+
+<button onclick="showPage('setup')">
+<span>Installation & Setup</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     SETUP
+======================================================= -->
+
+<section id="setup" class="page">
+
+<div class="eyebrow">
+GETTING STARTED
+</div>
+
+<h1>Installation & Setup</h1>
+
+<p class="lead">
+Before writing Python programs, you need a Python interpreter
+and a place to write your code.
+</p>
+
+<h2>Check whether Python is installed</h2>
+
+<pre><code>python --version</code></pre>
+
+<p>
+Some systems use the <code>python3</code> command instead.
+</p>
+
+<pre><code>python3 --version</code></pre>
+
+<h2>Your first program</h2>
+
+<p>Create a file named <code>hello.py</code>:</p>
+
+<pre><code>print("Hello, Python!")</code></pre>
+
+<p>Run it:</p>
+
+<pre><code>python hello.py</code></pre>
+
+<h2>Using the Python interpreter</h2>
+
+<p>
+Python can also be used interactively from the terminal.
+</p>
+
+<pre><code>&gt;&gt;&gt; 2 + 3
+5
+
+&gt;&gt;&gt; print("Hello")
+Hello</code></pre>
+
+<div class="note">
+
+<strong>Tip</strong>
+
+<p>
+For larger programs, use an editor or IDE instead of writing
+everything directly in the interactive interpreter.
+</p>
+
+</div>
+
+<h2>Virtual environments</h2>
+
+<p>
+Later in the course you'll learn how virtual environments keep
+project dependencies isolated.
+</p>
+
+<pre><code>python -m venv .venv</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('intro')">
+<span>←</span>
+<span>Introduction</span>
+</button>
+
+<button onclick="showPage('syntax')">
+<span>Python Syntax</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     SYNTAX
+======================================================= -->
+
+<section id="syntax" class="page">
+
+<div class="eyebrow">
+PYTHON FUNDAMENTALS
+</div>
+
+<h1>Python Syntax</h1>
+
+<p class="lead">
+Python's syntax is designed to be readable. Indentation,
+keywords, expressions, and statements form the basic structure
+of a Python program.
+</p>
+
+<h2>Indentation</h2>
+
+<p>
+Python uses indentation to define blocks of code.
+</p>
+
+<pre><code>if 10 &gt; 5:
+    print("Ten is greater")
+    print("This is inside the block")
+
+print("This is outside")</code></pre>
+
+<h2>Four spaces</h2>
+
+<p>
+Four spaces are the conventional indentation style.
+</p>
+
+<pre><code>if True:
+    print("Correct")</code></pre>
+
+<h2>Variables and statements</h2>
+
+<pre><code>name = "Alex"
+age = 17
+
+print(name)
+print(age)</code></pre>
+
+<h2>Case sensitivity</h2>
+
+<pre><code>name = "Alex"
+Name = "Sam"
+
+print(name)
+print(Name)</code></pre>
+
+<div class="question">
+
+<div class="question-title">
+Question: Are these two variables identical?
+</div>
+
+<div class="answer">
+No. Python is case-sensitive, so <code>name</code> and
+<code>Name</code> refer to different variables.
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('setup')">
+<span>←</span>
+<span>Installation</span>
+</button>
+
+<button onclick="showPage('comments')">
+<span>Comments</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     COMMENTS
+======================================================= -->
+
+<section id="comments" class="page">
+
+<div class="eyebrow">
+PYTHON FUNDAMENTALS
+</div>
+
+<h1>Comments & Formatting</h1>
+
+<p class="lead">
+Comments explain code to humans. Python ignores comments while
+executing the program.
+</p>
+
+<h2>Single-line comments</h2>
+
+<pre><code># Store the user's name
+name = "Alex"
+
+# Display the name
+print(name)</code></pre>
+
+<h2>Comments can explain why</h2>
+
+<p>
+Good comments usually explain something that isn't obvious
+from the code itself.
+</p>
+
+<pre><code># Convert minutes into seconds
+seconds = minutes * 60</code></pre>
+
+<h2>Readable code</h2>
+
+<p>
+Choose descriptive names and keep functions focused.
+</p>
+
+<pre><code># Less readable
+x = 100
+
+# More descriptive
+starting_balance = 100</code></pre>
+
+<div class="note">
+
+<strong>Good habit</strong>
+
+<p>
+Don't write comments for every obvious line. Prefer clear
+code first and comments when additional context is useful.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('syntax')">
+<span>←</span>
+<span>Syntax</span>
+</button>
+
+<button onclick="showPage('variables')">
+<span>Variables</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     VARIABLES
+======================================================= -->
+
+<section id="variables" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Variables</h1>
+
+<p class="lead">
+Variables give names to values so your program can store and
+work with information.
+</p>
+
+<h2>Creating variables</h2>
+
+<pre><code>name = "Alex"
+age = 17
+height = 1.72
+student = True</code></pre>
+
+<h2>Changing values</h2>
+
+<pre><code>score = 10
+
+score = 25
+
+print(score)</code></pre>
+
+<h2>Multiple assignment</h2>
+
+<pre><code>x, y, z = 10, 20, 30</code></pre>
+
+<h2>Same value</h2>
+
+<pre><code>a = b = c = 0</code></pre>
+
+<h2>Good naming</h2>
+
+<pre><code>first_name = "Alex"
+total_price = 1500
+account_balance = 5000</code></pre>
+
+<h2>Input and variables</h2>
+
+<pre><code>name = input("Enter your name: ")
+
+print(f"Hello, {name}!")</code></pre>
+
+<h2>Mini exercise</h2>
+
+<p>
+Create variables for a product name, price, and quantity.
+Calculate the total.
+</p>
+
+<pre><code>product = "Keyboard"
+price = 2500
+quantity = 2
+
+total = price * quantity
+
+print(total)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('comments')">
+<span>←</span>
+<span>Comments</span>
+</button>
+
+<button onclick="showPage('datatypes')">
+<span>Data Types</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     DATA TYPES
+======================================================= -->
+
+<section id="datatypes" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Data Types</h1>
+
+<p class="lead">
+Every value in Python has a type. Understanding types is
+essential for knowing what operations you can perform.
+</p>
+
+<div class="table-wrap">
+
+<table>
+
+<tr>
+<th>Type</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>str</td>
+<td><code>"Hello"</code></td>
+</tr>
+
+<tr>
+<td>int</td>
+<td><code>42</code></td>
+</tr>
+
+<tr>
+<td>float</td>
+<td><code>3.14</code></td>
+</tr>
+
+<tr>
+<td>bool</td>
+<td><code>True</code></td>
+</tr>
+
+<tr>
+<td>list</td>
+<td><code>[1, 2, 3]</code></td>
+</tr>
+
+<tr>
+<td>tuple</td>
+<td><code>(1, 2, 3)</code></td>
+</tr>
+
+<tr>
+<td>dict</td>
+<td><code>{"name": "Alex"}</code></td>
+</tr>
+
+<tr>
+<td>set</td>
+<td><code>{1, 2, 3}</code></td>
+</tr>
+
+</table>
+
+</div>
+
+<h2>Checking a type</h2>
+
+<pre><code>name = "Alex"
+age = 17
+
+print(type(name))
+print(type(age))</code></pre>
+
+<h2>Boolean values</h2>
+
+<pre><code>is_logged_in = True
+is_admin = False</code></pre>
+
+<h2>Questions</h2>
+
+<div class="question">
+
+<div class="question-title">
+What type is 25?
+</div>
+
+<div class="answer">
+<code>int</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+What type is 25.0?
+</div>
+
+<div class="answer">
+<code>float</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+What type is "25"?
+</div>
+
+<div class="answer">
+<code>str</code>
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('variables')">
+<span>←</span>
+<span>Variables</span>
+</button>
+
+<button onclick="showPage('conversion')">
+<span>Type Conversion</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     TYPE CONVERSION
+======================================================= -->
+
+<section id="conversion" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Type Conversion</h1>
+
+<p class="lead">
+Type conversion lets you transform a value from one type into
+another compatible type.
+</p>
+
+<h2>String to integer</h2>
+
+<pre><code>age = "17"
+
+age = int(age)
+
+print(age + 1)</code></pre>
+
+<h2>String to float</h2>
+
+<pre><code>price = "19.99"
+
+price = float(price)
+
+print(price)</code></pre>
+
+<h2>Number to string</h2>
+
+<pre><code>age = 17
+
+message = "Age: " + str(age)
+
+print(message)</code></pre>
+
+<h2>Input conversion</h2>
+
+<pre><code>age = int(input("Age: "))
+
+print(age + 1)</code></pre>
+
+<div class="note">
+
+<strong>Common mistake</strong>
+
+<p>
+<code>input()</code> always returns a string. Convert it when
+you need a numeric value.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('datatypes')">
+<span>←</span>
+<span>Data Types</span>
+</button>
+
+<button onclick="showPage('operators')">
+<span>Operators</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     OPERATORS
+======================================================= -->
+
+<section id="operators" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Operators</h1>
+
+<p class="lead">
+Operators let programs perform calculations, comparisons,
+and logical operations.
+</p>
+
+<h2>Arithmetic</h2>
+
+<pre><code>a = 10
+b = 3
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)</code></pre>
+
+<h2>Comparisons</h2>
+
+<pre><code>x = 10
+
+print(x == 10)
+print(x != 5)
+print(x &gt; 3)
+print(x &lt; 20)
+print(x &gt;= 10)
+print(x &lt;= 10)</code></pre>
+
+<h2>Logical operators</h2>
+
+<pre><code>age = 20
+has_id = True
+
+print(age &gt;= 18 and has_id)</code></pre>
+
+<h2>Practical example</h2>
+
+<pre><code>temperature = 32
+
+if temperature &gt; 30:
+    print("It's hot!")</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('conversion')">
+<span>←</span>
+<span>Type Conversion</span>
+</button>
+
+<button onclick="showPage('strings')">
+<span>Strings</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     STRINGS
+======================================================= -->
+
+<section id="strings" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Strings</h1>
+
+<p class="lead">
+Strings represent text and are one of the most commonly used
+data types in Python.
+</p>
+
+<h2>Creating strings</h2>
+
+<pre><code>name = "Alex"
+message = 'Hello!'</code></pre>
+
+<h2>String concatenation</h2>
+
+<pre><code>first = "Hello"
+second = "World"
+
+message = first + " " + second
+
+print(message)</code></pre>
+
+<h2>F-strings</h2>
+
+<pre><code>name = "Alex"
+age = 17
+
+print(f"My name is {name} and I am {age}.")</code></pre>
+
+<h2>String methods</h2>
+
+<pre><code>text = "python programming"
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.replace("python", "Python"))</code></pre>
+
+<h2>Length</h2>
+
+<pre><code>name = "Python"
+
+print(len(name))</code></pre>
+
+<h2>Indexing</h2>
+
+<pre><code>word = "Python"
+
+print(word[0])
+print(word[1])
+print(word[-1])</code></pre>
+
+<h2>Slicing</h2>
+
+<pre><code>word = "Python"
+
+print(word[0:3])
+print(word[2:])
+print(word[:4])</code></pre>
+
+<div class="project">
+
+<h3>Mini Project: Username Generator</h3>
+
+<p>
+Ask the user for their first and last name and create a simple
+username.
+</p>
+
+<pre><code>first = input("First name: ")
+last = input("Last name: ")
+
+username = (
+    first.lower()
+    + "."
+    + last.lower()
+)
+
+print(username)</code></pre>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('operators')">
+<span>←</span>
+<span>Operators</span>
+</button>
+
+<button onclick="showPage('lists')">
+<span>Lists</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     LISTS
+======================================================= -->
+
+<section id="lists" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Lists</h1>
+
+<p class="lead">
+Lists store multiple values in an ordered and changeable
+collection.
+</p>
+
+<h2>Creating a list</h2>
+
+<pre><code>fruits = [
+    "apple",
+    "banana",
+    "orange"
+]</code></pre>
+
+<h2>Accessing items</h2>
+
+<pre><code>print(fruits[0])
+print(fruits[-1])</code></pre>
+
+<h2>Changing items</h2>
+
+<pre><code>fruits[0] = "mango"</code></pre>
+
+<h2>Adding items</h2>
+
+<pre><code>fruits.append("grape")
+
+fruits.insert(1, "kiwi")</code></pre>
+
+<h2>Removing items</h2>
+
+<pre><code>fruits.remove("banana")
+
+last = fruits.pop()</code></pre>
+
+<h2>Looping through lists</h2>
+
+<pre><code>for fruit in fruits:
+    print(fruit)</code></pre>
+
+<h2>List length</h2>
+
+<pre><code>print(len(fruits))</code></pre>
+
+<h2>Sorting</h2>
+
+<pre><code>numbers = [5, 2, 9, 1, 7]
+
+numbers.sort()
+
+print(numbers)</code></pre>
+
+<div class="question">
+
+<div class="question-title">
+What is the first index of a Python list?
+</div>
+
+<div class="answer">
+The first index is <code>0</code>.
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('strings')">
+<span>←</span>
+<span>Strings</span>
+</button>
+
+<button onclick="showPage('tuples')">
+<span>Tuples</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     TUPLES
+======================================================= -->
+
+<section id="tuples" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Tuples</h1>
+
+<p class="lead">
+Tuples are ordered collections whose elements cannot normally
+be changed after creation.
+</p>
+
+<pre><code>coordinates = (10, 20)
+
+print(coordinates[0])
+print(coordinates[1])</code></pre>
+
+<h2>Tuple unpacking</h2>
+
+<pre><code>person = ("Alex", 17)
+
+name, age = person
+
+print(name)
+print(age)</code></pre>
+
+<h2>When are tuples useful?</h2>
+
+<p>
+Tuples are useful for grouped values that should remain fixed,
+such as coordinates or configuration values.
+</p>
+
+<pre><code>screen_size = (1920, 1080)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('lists')">
+<span>←</span>
+<span>Lists</span>
+</button>
+
+<button onclick="showPage('dictionaries')">
+<span>Dictionaries</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     DICTIONARIES
+======================================================= -->
+
+<section id="dictionaries" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Dictionaries</h1>
+
+<p class="lead">
+Dictionaries store information as key-value pairs.
+</p>
+
+<pre><code>person = {
+    "name": "Alex",
+    "age": 17,
+    "city": "Nagpur"
+}</code></pre>
+
+<h2>Accessing values</h2>
+
+<pre><code>print(person["name"])
+print(person["age"])</code></pre>
+
+<h2>Adding values</h2>
+
+<pre><code>person["job"] = "Developer"</code></pre>
+
+<h2>Changing values</h2>
+
+<pre><code>person["age"] = 18</code></pre>
+
+<h2>Looping</h2>
+
+<pre><code>for key, value in person.items():
+    print(key, value)</code></pre>
+
+<h2>Using get()</h2>
+
+<pre><code>city = person.get("city")
+
+print(city)</code></pre>
+
+<div class="project">
+
+<h3>Mini Project: Student Profile</h3>
+
+<pre><code>student = {
+    "name": "Alex",
+    "age": 17,
+    "grade": "A",
+    "subject": "Computer Science"
+}
+
+for key, value in student.items():
+    print(f"{key}: {value}")</code></pre>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('tuples')">
+<span>←</span>
+<span>Tuples</span>
+</button>
+
+<button onclick="showPage('sets')">
+<span>Sets</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     SETS
+======================================================= -->
+
+<section id="sets" class="page">
+
+<div class="eyebrow">
+CORE CONCEPTS
+</div>
+
+<h1>Sets</h1>
+
+<p class="lead">
+Sets contain unique values and are useful when duplicates
+should automatically be removed.
+</p>
+
+<pre><code>numbers = {1, 2, 3, 3, 4}
+
+print(numbers)</code></pre>
+
+<h2>Adding values</h2>
+
+<pre><code>numbers.add(5)</code></pre>
+
+<h2>Removing values</h2>
+
+<pre><code>numbers.remove(3)</code></pre>
+
+<h2>Set operations</h2>
+
+<pre><code>a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a | b)
+print(a & b)
+print(a - b)</code></pre>
+
+<div class="question">
+
+<div class="question-title">
+Why would you use a set instead of a list?
+</div>
+
+<div class="answer">
+A set is useful when uniqueness matters and you don't need
+normal list-style indexing.
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('dictionaries')">
+<span>←</span>
+<span>Dictionaries</span>
+</button>
+
+<button onclick="showPage('conditions')">
+<span>Conditions</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CONDITIONS
+======================================================= -->
+
+<section id="conditions" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>Conditions</h1>
+
+<p class="lead">
+Conditional statements allow programs to make decisions.
+</p>
+
+<h2>if</h2>
+
+<pre><code>age = 20
+
+if age &gt;= 18:
+    print("Adult")</code></pre>
+
+<h2>else</h2>
+
+<pre><code>age = 15
+
+if age &gt;= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+
+<h2>elif</h2>
+
+<pre><code>score = 78
+
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 80:
+    grade = "B"
+elif score &gt;= 70:
+    grade = "C"
+else:
+    grade = "D"
+
+print(grade)</code></pre>
+
+<h2>Nested conditions</h2>
+
+<pre><code>age = 20
+has_ticket = True
+
+if age &gt;= 18:
+
+    if has_ticket:
+        print("Welcome")</code></pre>
+
+<div class="project">
+
+<h3>Mini Project: Login Check</h3>
+
+<pre><code>username = input("Username: ")
+password = input("Password: ")
+
+if username == "admin" and password == "python":
+    print("Login successful")
+else:
+    print("Invalid credentials")</code></pre>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('sets')">
+<span>←</span>
+<span>Sets</span>
+</button>
+
+<button onclick="showPage('match')">
+<span>Match</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     MATCH
+======================================================= -->
+
+<section id="match" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>Match</h1>
+
+<p class="lead">
+The <code>match</code> statement can compare a value against
+multiple patterns.
+</p>
+
+<pre><code>command = "start"
+
+match command:
+
+    case "start":
+        print("Starting")
+
+    case "stop":
+        print("Stopping")
+
+    case "restart":
+        print("Restarting")
+
+    case _:
+        print("Unknown command")</code></pre>
+
+<h2>When to use match</h2>
+
+<p>
+Match can be useful when several possible values represent
+different actions.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('conditions')">
+<span>←</span>
+<span>Conditions</span>
+</button>
+
+<button onclick="showPage('loops')">
+<span>For Loops</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     LOOPS
+======================================================= -->
+
+<section id="loops" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>For Loops</h1>
+
+<p class="lead">
+For loops are used to iterate over sequences and other
+iterable objects.
+</p>
+
+<h2>Basic loop</h2>
+
+<pre><code>for number in range(5):
+    print(number)</code></pre>
+
+<h2>Loop through a list</h2>
+
+<pre><code>names = [
+    "Alex",
+    "Sam",
+    "Jordan"
+]
+
+for name in names:
+    print(name)</code></pre>
+
+<h2>range()</h2>
+
+<pre><code>for number in range(1, 11):
+    print(number)</code></pre>
+
+<h2>Nested loops</h2>
+
+<pre><code>for row in range(3):
+
+    for column in range(3):
+        print(row, column)</code></pre>
+
+<h2>Practical example</h2>
+
+<pre><code>total = 0
+
+for number in range(1, 101):
+    total += number
+
+print(total)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('match')">
+<span>←</span>
+<span>Match</span>
+</button>
+
+<button onclick="showPage('while')">
+<span>While Loops</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     WHILE
+======================================================= -->
+
+<section id="while" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>While Loops</h1>
+
+<p class="lead">
+A while loop repeats code as long as a condition remains true.
+</p>
+
+<pre><code>count = 0
+
+while count &lt; 5:
+
+    print(count)
+
+    count += 1</code></pre>
+
+<h2>Input validation</h2>
+
+<pre><code>password = ""
+
+while password != "python":
+
+    password = input("Password: ")
+
+print("Access granted")</code></pre>
+
+<div class="note">
+
+<strong>Be careful</strong>
+
+<p>
+Always make sure the condition can eventually become false.
+Otherwise the program can create an infinite loop.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('loops')">
+<span>←</span>
+<span>For Loops</span>
+</button>
+
+<button onclick="showPage('break')">
+<span>Break & Continue</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     BREAK
+======================================================= -->
+
+<section id="break" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>Break & Continue</h1>
+
+<h2>break</h2>
+
+<p>
+<code>break</code> immediately exits a loop.
+</p>
+
+<pre><code>for number in range(100):
+
+    if number == 10:
+        break
+
+    print(number)</code></pre>
+
+<h2>continue</h2>
+
+<p>
+<code>continue</code> skips the current iteration.
+</p>
+
+<pre><code>for number in range(10):
+
+    if number % 2 == 0:
+        continue
+
+    print(number)</code></pre>
+
+<h2>Practice</h2>
+
+<p>
+Write a loop that prints numbers from 1 to 100 but stops when
+it reaches 50.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('while')">
+<span>←</span>
+<span>While Loops</span>
+</button>
+
+<button onclick="showPage('comprehensions')">
+<span>Comprehensions</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     COMPREHENSIONS
+======================================================= -->
+
+<section id="comprehensions" class="page">
+
+<div class="eyebrow">
+CONTROL FLOW
+</div>
+
+<h1>Comprehensions</h1>
+
+<p class="lead">
+Comprehensions provide a compact way to create collections.
+</p>
+
+<h2>List comprehension</h2>
+
+<pre><code>squares = [
+    number ** 2
+    for number in range(10)
+]
+
+print(squares)</code></pre>
+
+<h2>With a condition</h2>
+
+<pre><code>even_numbers = [
+    number
+    for number in range(20)
+    if number % 2 == 0
+]</code></pre>
+
+<h2>Dictionary comprehension</h2>
+
+<pre><code>squares = {
+    number: number ** 2
+    for number in range(5)
+}</code></pre>
+
+<div class="note">
+
+<strong>Readability matters</strong>
+
+<p>
+Comprehensions are useful, but don't make them so complicated
+that the resulting code becomes difficult to understand.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('break')">
+<span>←</span>
+<span>Break & Continue</span>
+</button>
+
+<button onclick="showPage('functions')">
+<span>Functions</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     FUNCTIONS
+======================================================= -->
+
+<section id="functions" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Functions</h1>
+
+<p class="lead">
+Functions package reusable logic into named blocks of code.
+</p>
+
+<h2>Creating a function</h2>
+
+<pre><code>def greet():
+    print("Hello!")
+
+greet()</code></pre>
+
+<h2>Functions with parameters</h2>
+
+<pre><code>def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Alex")</code></pre>
+
+<h2>Returning values</h2>
+
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(10, 5)
+
+print(result)</code></pre>
+
+<h2>Why functions?</h2>
+
+<ul>
+
+<li>Reduce duplicated code.</li>
+<li>Make programs easier to understand.</li>
+<li>Make testing easier.</li>
+<li>Allow logic to be reused.</li>
+
+</ul>
+
+<div class="project">
+
+<h3>Mini Project: Temperature Converter</h3>
+
+<pre><code>def celsius_to_fahrenheit(celsius):
+
+    return (celsius * 9 / 5) + 32
+
+
+temperature = float(
+    input("Temperature in C: ")
+)
+
+print(
+    celsius_to_fahrenheit(temperature)
+)</code></pre>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('comprehensions')">
+<span>←</span>
+<span>Comprehensions</span>
+</button>
+
+<button onclick="showPage('parameters')">
+<span>Parameters</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     PARAMETERS
+======================================================= -->
+
+<section id="parameters" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Parameters</h1>
+
+<p class="lead">
+Parameters define the values a function expects to receive.
+</p>
+
+<pre><code>def greet(name, age):
+
+    print(name)
+    print(age)
+
+greet("Alex", 17)</code></pre>
+
+<h2>Default parameters</h2>
+
+<pre><code>def greet(name="Guest"):
+
+    print(f"Hello {name}")
+
+greet()
+greet("Alex")</code></pre>
+
+<h2>Keyword arguments</h2>
+
+<pre><code>def create_user(name, age):
+
+    print(name, age)
+
+create_user(
+    age=17,
+    name="Alex"
+)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('functions')">
+<span>←</span>
+<span>Functions</span>
+</button>
+
+<button onclick="showPage('arguments')">
+<span>Arguments</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     ARGUMENTS
+======================================================= -->
+
+<section id="arguments" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Arguments</h1>
+
+<p class="lead">
+Arguments are the actual values supplied when a function is
+called.
+</p>
+
+<h2>Positional arguments</h2>
+
+<pre><code>def add(a, b):
+    return a + b
+
+add(10, 20)</code></pre>
+
+<h2>*args</h2>
+
+<pre><code>def total(*numbers):
+
+    result = 0
+
+    for number in numbers:
+        result += number
+
+    return result
+
+
+print(total(1, 2, 3, 4, 5))</code></pre>
+
+<h2>**kwargs</h2>
+
+<pre><code>def show_user(**user):
+
+    for key, value in user.items():
+        print(key, value)
+
+
+show_user(
+    name="Alex",
+    age=17
+)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('parameters')">
+<span>←</span>
+<span>Parameters</span>
+</button>
+
+<button onclick="showPage('return')">
+<span>Return Values</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     RETURN
+======================================================= -->
+
+<section id="return" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Return Values</h1>
+
+<p class="lead">
+The <code>return</code> statement sends a value back to the
+code that called the function.
+</p>
+
+<pre><code>def multiply(a, b):
+
+    return a * b
+
+
+result = multiply(5, 6)
+
+print(result)</code></pre>
+
+<h2>Returning multiple values</h2>
+
+<pre><code>def calculate(a, b):
+
+    return a + b, a - b
+
+
+addition, subtraction = calculate(10, 5)
+
+print(addition)
+print(subtraction)</code></pre>
+
+<h2>Early return</h2>
+
+<pre><code>def check_age(age):
+
+    if age &lt; 0:
+        return "Invalid"
+
+    if age &gt;= 18:
+        return "Adult"
+
+    return "Minor"</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('arguments')">
+<span>←</span>
+<span>Arguments</span>
+</button>
+
+<button onclick="showPage('scope')">
+<span>Scope</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     SCOPE
+======================================================= -->
+
+<section id="scope" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Scope</h1>
+
+<p class="lead">
+Scope determines where a variable can be accessed.
+</p>
+
+<h2>Local variables</h2>
+
+<pre><code>def example():
+
+    message = "Hello"
+
+    print(message)
+
+
+example()</code></pre>
+
+<h2>Global variables</h2>
+
+<pre><code>message = "Hello"
+
+def show():
+
+    print(message)
+
+
+show()</code></pre>
+
+<h2>Why scope matters</h2>
+
+<p>
+Keeping variables local where possible reduces unexpected
+changes and makes functions easier to understand.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('return')">
+<span>←</span>
+<span>Return Values</span>
+</button>
+
+<button onclick="showPage('lambda')">
+<span>Lambda</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     LAMBDA
+======================================================= -->
+
+<section id="lambda" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Lambda Functions</h1>
+
+<p class="lead">
+A lambda creates a small anonymous function in a single
+expression.
+</p>
+
+<pre><code>double = lambda x: x * 2
+
+print(double(5))</code></pre>
+
+<h2>With sorted()</h2>
+
+<pre><code>users = [
+    {"name": "Alex", "age": 20},
+    {"name": "Sam", "age": 17},
+    {"name": "Jordan", "age": 25}
+]
+
+users.sort(
+    key=lambda user: user["age"]
+)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('scope')">
+<span>←</span>
+<span>Scope</span>
+</button>
+
+<button onclick="showPage('recursion')">
+<span>Recursion</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     RECURSION
+======================================================= -->
+
+<section id="recursion" class="page">
+
+<div class="eyebrow">
+FUNCTIONS
+</div>
+
+<h1>Recursion</h1>
+
+<p class="lead">
+Recursion occurs when a function calls itself.
+</p>
+
+<pre><code>def countdown(number):
+
+    if number == 0:
+        return
+
+    print(number)
+
+    countdown(number - 1)
+
+
+countdown(5)</code></pre>
+
+<h2>Recursive factorial</h2>
+
+<pre><code>def factorial(number):
+
+    if number &lt;= 1:
+        return 1
+
+    return number * factorial(number - 1)
+
+
+print(factorial(5))</code></pre>
+
+<div class="note">
+
+<strong>Important</strong>
+
+<p>
+Recursive functions need a base case. Without one, the function
+can continue calling itself indefinitely.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('lambda')">
+<span>←</span>
+<span>Lambda</span>
+</button>
+
+<button onclick="showPage('files')">
+<span>File Handling</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     FILES
+======================================================= -->
+
+<section id="files" class="page">
+
+<div class="eyebrow">
+DATA & FILES
+</div>
+
+<h1>File Handling</h1>
+
+<p class="lead">
+Python can read and write files using the built-in
+<code>open()</code> function.
+</p>
+
+<h2>Reading a file</h2>
+
+<pre><code>with open("notes.txt", "r") as file:
+
+    content = file.read()
+
+print(content)</code></pre>
+
+<h2>Writing a file</h2>
+
+<pre><code>with open("notes.txt", "w") as file:
+
+    file.write("Hello Python!")</code></pre>
+
+<h2>Appending</h2>
+
+<pre><code>with open("notes.txt", "a") as file:
+
+    file.write("\nAnother line")</code></pre>
+
+<h2>Reading lines</h2>
+
+<pre><code>with open("notes.txt") as file:
+
+    for line in file:
+        print(line.strip())</code></pre>
+
+<div class="project">
+
+<h3>Mini Project: Notes App</h3>
+
+<p>
+Create a program that allows a user to add notes to a text file
+and read them later.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('recursion')">
+<span>←</span>
+<span>Recursion</span>
+</button>
+
+<button onclick="showPage('json')">
+<span>JSON</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     JSON
+======================================================= -->
+
+<section id="json" class="page">
+
+<div class="eyebrow">
+DATA & FILES
+</div>
+
+<h1>JSON</h1>
+
+<p class="lead">
+JSON is commonly used for storing and exchanging structured
+data.
+</p>
+
+<h2>Writing JSON</h2>
+
+<pre><code>import json
+
+user = {
+    "name": "Alex",
+    "age": 17
+}
+
+with open("user.json", "w") as file:
+
+    json.dump(user, file, indent=4)</code></pre>
+
+<h2>Reading JSON</h2>
+
+<pre><code>import json
+
+with open("user.json") as file:
+
+    user = json.load(file)
+
+print(user["name"])</code></pre>
+
+<div class="note">
+
+<strong>Where you'll see JSON</strong>
+
+<p>
+APIs, configuration files, databases, web applications, and
+many developer tools use JSON extensively.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('files')">
+<span>←</span>
+<span>Files</span>
+</button>
+
+<button onclick="showPage('csv')">
+<span>CSV</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CSV
+======================================================= -->
+
+<section id="csv" class="page">
+
+<div class="eyebrow">
+DATA & FILES
+</div>
+
+<h1>CSV</h1>
+
+<p class="lead">
+CSV files store tabular data using rows and columns.
+</p>
+
+<pre><code>import csv
+
+with open("users.csv") as file:
+
+    reader = csv.reader(file)
+
+    for row in reader:
+        print(row)</code></pre>
+
+<h2>Writing CSV</h2>
+
+<pre><code>import csv
+
+rows = [
+    ["Name", "Age"],
+    ["Alex", 17],
+    ["Sam", 19]
+]
+
+with open("users.csv", "w", newline="") as file:
+
+    writer = csv.writer(file)
+
+    writer.writerows(rows)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('json')">
+<span>←</span>
+<span>JSON</span>
+</button>
+
+<button onclick="showPage('dates')">
+<span>Dates & Time</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     DATES
+======================================================= -->
+
+<section id="dates" class="page">
+
+<div class="eyebrow">
+DATA & FILES
+</div>
+
+<h1>Dates & Time</h1>
+
+<p class="lead">
+Python's <code>datetime</code> module provides tools for working
+with dates and times.
+</p>
+
+<pre><code>from datetime import datetime
+
+now = datetime.now()
+
+print(now)</code></pre>
+
+<h2>Formatting</h2>
+
+<pre><code>print(
+    now.strftime("%Y-%m-%d")
+)</code></pre>
+
+<h2>Creating dates</h2>
+
+<pre><code>from datetime import date
+
+birthday = date(2010, 5, 20)
+
+print(birthday)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('csv')">
+<span>←</span>
+<span>CSV</span>
+</button>
+
+<button onclick="showPage('exceptions')">
+<span>Exceptions</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     EXCEPTIONS
+======================================================= -->
+
+<section id="exceptions" class="page">
+
+<div class="eyebrow">
+ERROR HANDLING
+</div>
+
+<h1>Exceptions</h1>
+
+<p class="lead">
+Exceptions represent errors that occur while a program is
+running.
+</p>
+
+<h2>Common errors</h2>
+
+<pre><code>ValueError
+TypeError
+NameError
+IndexError
+KeyError
+FileNotFoundError
+ZeroDivisionError</code></pre>
+
+<h2>Why handle exceptions?</h2>
+
+<p>
+A well-designed program should respond appropriately when
+something unexpected happens rather than simply crashing.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('dates')">
+<span>←</span>
+<span>Dates</span>
+</button>
+
+<button onclick="showPage('try')">
+<span>Try / Except</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     TRY
+======================================================= -->
+
+<section id="try" class="page">
+
+<div class="eyebrow">
+ERROR HANDLING
+</div>
+
+<h1>Try / Except</h1>
+
+<p class="lead">
+Use <code>try</code> and <code>except</code> to handle exceptions.
+</p>
+
+<pre><code>try:
+
+    number = int(
+        input("Enter a number: ")
+    )
+
+except ValueError:
+
+    print("That wasn't a number.")</code></pre>
+
+<h2>Multiple exception types</h2>
+
+<pre><code>try:
+
+    result = 10 / number
+
+except ZeroDivisionError:
+
+    print("Cannot divide by zero.")
+
+except ValueError:
+
+    print("Invalid value.")</code></pre>
+
+<div class="project">
+
+<h3>Mini Project: Safe Calculator Input</h3>
+
+<p>
+Create a calculator that doesn't crash when the user enters
+invalid numbers or attempts to divide by zero.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('exceptions')">
+<span>←</span>
+<span>Exceptions</span>
+</button>
+
+<button onclick="showPage('finally')">
+<span>Finally</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     FINALLY
+======================================================= -->
+
+<section id="finally" class="page">
+
+<div class="eyebrow">
+ERROR HANDLING
+</div>
+
+<h1>Finally</h1>
+
+<p class="lead">
+The <code>finally</code> block runs whether an exception occurs
+or not.
+</p>
+
+<pre><code>try:
+
+    file = open("data.txt")
+
+except FileNotFoundError:
+
+    print("File not found.")
+
+finally:
+
+    print("Finished.")</code></pre>
+
+<p>
+It is useful when some cleanup operation should happen no
+matter what occurred.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('try')">
+<span>←</span>
+<span>Try / Except</span>
+</button>
+
+<button onclick="showPage('custom-errors')">
+<span>Custom Exceptions</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CUSTOM EXCEPTIONS
+======================================================= -->
+
+<section id="custom-errors" class="page">
+
+<div class="eyebrow">
+ERROR HANDLING
+</div>
+
+<h1>Custom Exceptions</h1>
+
+<p class="lead">
+You can create your own exception types for application-specific
+errors.
+</p>
+
+<pre><code>class InvalidAgeError(Exception):
+    pass
+
+
+age = -5
+
+if age &lt; 0:
+    raise InvalidAgeError(
+        "Age cannot be negative."
+    )</code></pre>
+
+<h2>Why create custom exceptions?</h2>
+
+<p>
+Custom exceptions make larger programs easier to understand
+because the error itself communicates what went wrong.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('finally')">
+<span>←</span>
+<span>Finally</span>
+</button>
+
+<button onclick="showPage('classes')">
+<span>Classes</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CLASSES
+======================================================= -->
+
+<section id="classes" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Classes</h1>
+
+<p class="lead">
+Classes provide a way to model objects that contain data and
+behavior.
+</p>
+
+<pre><code>class Person:
+
+    def greet(self):
+        print("Hello!")
+
+
+person = Person()
+
+person.greet()</code></pre>
+
+<h2>Attributes</h2>
+
+<pre><code>class Person:
+
+    name = "Alex"
+
+
+person = Person()
+
+print(person.name)</code></pre>
+
+<h2>Methods</h2>
+
+<pre><code>class Dog:
+
+    def bark(self):
+        print("Woof!")
+
+
+dog = Dog()
+
+dog.bark()</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('custom-errors')">
+<span>←</span>
+<span>Exceptions</span>
+</button>
+
+<button onclick="showPage('objects')">
+<span>Objects</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     OBJECTS
+======================================================= -->
+
+<section id="objects" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Objects</h1>
+
+<p class="lead">
+An object is an instance of a class.
+</p>
+
+<pre><code>class Person:
+
+    pass
+
+
+alex = Person()
+sam = Person()</code></pre>
+
+<p>
+Both <code>alex</code> and <code>sam</code> are objects created
+from the <code>Person</code> class.
+</p>
+
+<h2>Objects can have different data</h2>
+
+<pre><code>class Person:
+
+    pass
+
+
+alex = Person()
+sam = Person()
+
+alex.name = "Alex"
+sam.name = "Sam"
+
+print(alex.name)
+print(sam.name)</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('classes')">
+<span>←</span>
+<span>Classes</span>
+</button>
+
+<button onclick="showPage('constructors')">
+<span>Constructors</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CONSTRUCTORS
+======================================================= -->
+
+<section id="constructors" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Constructors</h1>
+
+<p class="lead">
+The <code>__init__()</code> method initializes a newly created
+object.
+</p>
+
+<pre><code>class Person:
+
+    def __init__(self, name, age):
+
+        self.name = name
+        self.age = age
+
+
+person = Person("Alex", 17)
+
+print(person.name)
+print(person.age)</code></pre>
+
+<h2>The self parameter</h2>
+
+<p>
+<code>self</code> refers to the current object instance.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('objects')">
+<span>←</span>
+<span>Objects</span>
+</button>
+
+<button onclick="showPage('inheritance')">
+<span>Inheritance</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     INHERITANCE
+======================================================= -->
+
+<section id="inheritance" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Inheritance</h1>
+
+<p class="lead">
+Inheritance allows one class to reuse behavior from another
+class.
+</p>
+
+<pre><code>class Animal:
+
+    def speak(self):
+        print("Some sound")
+
+
+class Dog(Animal):
+
+    def bark(self):
+        print("Woof!")
+
+
+dog = Dog()
+
+dog.speak()
+dog.bark()</code></pre>
+
+<h2>Why inheritance?</h2>
+
+<p>
+Inheritance can reduce duplicated code when classes share
+common behavior.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('constructors')">
+<span>←</span>
+<span>Constructors</span>
+</button>
+
+<button onclick="showPage('encapsulation')">
+<span>Encapsulation</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     ENCAPSULATION
+======================================================= -->
+
+<section id="encapsulation" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Encapsulation</h1>
+
+<p class="lead">
+Encapsulation organizes data and behavior within objects and
+controls how implementation details are exposed.
+</p>
+
+<pre><code>class BankAccount:
+
+    def __init__(self, balance):
+
+        self._balance = balance
+
+    def deposit(self, amount):
+
+        self._balance += amount
+
+    def get_balance(self):
+
+        return self._balance</code></pre>
+
+<p>
+The underscore convention communicates that an attribute is
+intended for internal use.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('inheritance')">
+<span>←</span>
+<span>Inheritance</span>
+</button>
+
+<button onclick="showPage('polymorphism')">
+<span>Polymorphism</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     POLYMORPHISM
+======================================================= -->
+
+<section id="polymorphism" class="page">
+
+<div class="eyebrow">
+OBJECT-ORIENTED PYTHON
+</div>
+
+<h1>Polymorphism</h1>
+
+<p class="lead">
+Polymorphism allows different objects to respond to the same
+operation in their own way.
+</p>
+
+<pre><code>class Dog:
+
+    def speak(self):
+        return "Woof"
+
+
+class Cat:
+
+    def speak(self):
+        return "Meow"
+
+
+animals = [
+    Dog(),
+    Cat()
+]
+
+for animal in animals:
+
+    print(animal.speak())</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('encapsulation')">
+<span>←</span>
+<span>Encapsulation</span>
+</button>
+
+<button onclick="showPage('iterators')">
+<span>Iterators</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     ITERATORS
+======================================================= -->
+
+<section id="iterators" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Iterators</h1>
+
+<p class="lead">
+Iterators provide a way to retrieve values one at a time.
+</p>
+
+<pre><code>numbers = [1, 2, 3]
+
+iterator = iter(numbers)
+
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))</code></pre>
+
+<p>
+Many Python objects can be iterated over using a
+<code>for</code> loop.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('polymorphism')">
+<span>←</span>
+<span>Polymorphism</span>
+</button>
+
+<button onclick="showPage('generators')">
+<span>Generators</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     GENERATORS
+======================================================= -->
+
+<section id="generators" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Generators</h1>
+
+<p class="lead">
+Generators produce values lazily instead of creating the entire
+collection at once.
+</p>
+
+<pre><code>def numbers():
+
+    yield 1
+    yield 2
+    yield 3
+
+
+for number in numbers():
+
+    print(number)</code></pre>
+
+<h2>Generator expression</h2>
+
+<pre><code>squares = (
+    number ** 2
+    for number in range(1000000)
+)</code></pre>
+
+<div class="note">
+
+<strong>Why generators?</strong>
+
+<p>
+Generators can reduce memory usage when working with large
+sequences of data.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('iterators')">
+<span>←</span>
+<span>Iterators</span>
+</button>
+
+<button onclick="showPage('decorators')">
+<span>Decorators</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     DECORATORS
+======================================================= -->
+
+<section id="decorators" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Decorators</h1>
+
+<p class="lead">
+Decorators allow you to wrap functions and extend their behavior.
+</p>
+
+<pre><code>def logger(function):
+
+    def wrapper():
+
+        print("Starting")
+
+        function()
+
+        print("Finished")
+
+    return wrapper
+
+
+@logger
+def hello():
+
+    print("Hello!")
+
+
+hello()</code></pre>
+
+<p>
+Decorators are commonly used in frameworks and larger Python
+applications.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('generators')">
+<span>←</span>
+<span>Generators</span>
+</button>
+
+<button onclick="showPage('venv')">
+<span>Virtual Environments</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     VENV
+======================================================= -->
+
+<section id="venv" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Virtual Environments</h1>
+
+<p class="lead">
+Virtual environments isolate dependencies for individual
+projects.
+</p>
+
+<h2>Create one</h2>
+
+<pre><code>python -m venv .venv</code></pre>
+
+<h2>Activate on Windows</h2>
+
+<pre><code>.venv\Scripts\activate</code></pre>
+
+<h2>Activate on macOS/Linux</h2>
+
+<pre><code>source .venv/bin/activate</code></pre>
+
+<h2>Install a package</h2>
+
+<pre><code>pip install requests</code></pre>
+
+<h2>Save dependencies</h2>
+
+<pre><code>pip freeze &gt; requirements.txt</code></pre>
+
+<div class="page-nav">
+
+<button onclick="showPage('decorators')">
+<span>←</span>
+<span>Decorators</span>
+</button>
+
+<button onclick="showPage('packages')">
+<span>Packages</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     PACKAGES
+======================================================= -->
+
+<section id="packages" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Packages</h1>
+
+<p class="lead">
+Packages organize related Python modules into reusable structures.
+</p>
+
+<h2>Importing modules</h2>
+
+<pre><code>import math
+
+print(math.sqrt(25))</code></pre>
+
+<h2>Specific imports</h2>
+
+<pre><code>from math import sqrt
+
+print(sqrt(25))</code></pre>
+
+<h2>Third-party packages</h2>
+
+<pre><code>pip install requests</code></pre>
+
+<p>
+Python has a huge ecosystem of packages available through
+package indexes such as PyPI.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('venv')">
+<span>←</span>
+<span>Virtual Environments</span>
+</button>
+
+<button onclick="showPage('typehints')">
+<span>Type Hints</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     TYPE HINTS
+======================================================= -->
+
+<section id="typehints" class="page">
+
+<div class="eyebrow">
+ADVANCED
+</div>
+
+<h1>Type Hints</h1>
+
+<p class="lead">
+Type hints document the expected types of values used by your
+program.
+</p>
+
+<pre><code>def add(
+    a: int,
+    b: int
+) -&gt; int:
+
+    return a + b</code></pre>
+
+<h2>Variables</h2>
+
+<pre><code>name: str = "Alex"
+age: int = 17
+price: float = 19.99</code></pre>
+
+<h2>Lists</h2>
+
+<pre><code>numbers: list[int] = [1, 2, 3]</code></pre>
+
+<p>
+Type hints improve readability and provide useful information
+to editors and static analysis tools.
+</p>
+
+<div class="page-nav">
+
+<button onclick="showPage('packages')">
+<span>←</span>
+<span>Packages</span>
+</button>
+
+<button onclick="showPage('projects')">
+<span>Project Guide</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     PROJECT GUIDE
+======================================================= -->
+
+<section id="projects" class="page">
+
+<div class="eyebrow">
+PROJECTS
+</div>
+
+<h1>Project Guide</h1>
+
+<p class="lead">
+Projects are where Python concepts become practical programming
+skills.
+</p>
+
+<h2>Recommended progression</h2>
+
+<ol>
+
+<li>Calculator</li>
+<li>Number Guessing Game</li>
+<li>Quiz Game</li>
+<li>To-Do List</li>
+<li>Expense Tracker</li>
+<li>Contact Book</li>
+<li>File Organizer</li>
+<li>Final Python Project</li>
+
+</ol>
+
+<div class="project">
+
+<h3>Beginner</h3>
+
+<p>
+Use variables, input, conditions, and basic functions.
+</p>
+
+<ul>
+<li>Calculator</li>
+<li>Temperature converter</li>
+<li>Number guessing game</li>
+</ul>
+
+</div>
+
+<div class="project">
+
+<h3>Intermediate</h3>
+
+<p>
+Use lists, dictionaries, files, and exceptions.
+</p>
+
+<ul>
+<li>To-do application</li>
+<li>Expense tracker</li>
+<li>Contact manager</li>
+<li>Quiz application</li>
+</ul>
+
+</div>
+
+<div class="project">
+
+<h3>Advanced Beginner</h3>
+
+<p>
+Combine multiple concepts into larger applications.
+</p>
+
+<ul>
+<li>File organizer</li>
+<li>JSON-based database</li>
+<li>Command-line productivity tool</li>
+</ul>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('typehints')">
+<span>←</span>
+<span>Type Hints</span>
+</button>
+
+<button onclick="showPage('calculator')">
+<span>Calculator</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CALCULATOR
+======================================================= -->
+
+<section id="calculator" class="page">
+
+<div class="eyebrow">
+PROJECT 01
+</div>
+
+<h1>Calculator</h1>
+
+<p class="lead">
+Build a command-line calculator that performs basic arithmetic.
+</p>
+
+<h2>Requirements</h2>
+
+<ul>
+
+<li>Ask for two numbers.</li>
+<li>Ask for an operation.</li>
+<li>Perform the calculation.</li>
+<li>Handle invalid input.</li>
+<li>Prevent division by zero.</li>
+
+</ul>
+
+<h2>Starter code</h2>
+
+<pre><code>first = float(input("First number: "))
+second = float(input("Second number: "))
+
+operation = input(
+    "Operation (+ - * /): "
+)
+
+if operation == "+":
+
+    print(first + second)
+
+elif operation == "-":
+
+    print(first - second)
+
+elif operation == "*":
+
+    print(first * second)
+
+elif operation == "/":
+
+    if second == 0:
+        print("Cannot divide by zero.")
+    else:
+        print(first / second)
+
+else:
+
+    print("Unknown operation.")</code></pre>
+
+<div class="question">
+
+<div class="question-title">
+Challenge
+</div>
+
+<div class="answer">
+Add exponentiation, remainder, calculation history,
+and a loop that allows multiple calculations.
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('projects')">
+<span>←</span>
+<span>Projects</span>
+</button>
+
+<button onclick="showPage('guessing')">
+<span>Number Guessing</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     GUESSING GAME
+======================================================= -->
+
+<section id="guessing" class="page">
+
+<div class="eyebrow">
+PROJECT 02
+</div>
+
+<h1>Number Guessing Game</h1>
+
+<p class="lead">
+Create a game where the computer chooses a number and the
+player attempts to guess it.
+</p>
+
+<h2>Concepts used</h2>
+
+<ul>
+
+<li>Variables</li>
+<li>Input</li>
+<li>Conditions</li>
+<li>Loops</li>
+<li>Random numbers</li>
+
+</ul>
+
+<h2>Example</h2>
+
+<pre><code>import random
+
+secret = random.randint(1, 100)
+
+while True:
+
+    guess = int(
+        input("Guess: ")
+    )
+
+    if guess == secret:
+
+        print("Correct!")
+        break
+
+    elif guess &lt; secret:
+
+        print("Too low.")
+
+    else:
+
+        print("Too high.")</code></pre>
+
+<h2>Challenges</h2>
+
+<ul>
+
+<li>Count attempts.</li>
+<li>Add difficulty levels.</li>
+<li>Add a maximum number of guesses.</li>
+<li>Allow the player to restart.</li>
+
+</ul>
+
+<div class="page-nav">
+
+<button onclick="showPage('calculator')">
+<span>←</span>
+<span>Calculator</span>
+</button>
+
+<button onclick="showPage('quiz')">
+<span>Quiz Game</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     QUIZ
+======================================================= -->
+
+<section id="quiz" class="page">
+
+<div class="eyebrow">
+PROJECT 03
+</div>
+
+<h1>Quiz Game</h1>
+
+<p class="lead">
+Build a simple multiple-choice quiz that tracks the player's
+score.
+</p>
+
+<h2>Store questions</h2>
+
+<pre><code>questions = [
+    {
+        "question": "What is 2 + 2?",
+        "answer": "4"
+    },
+
+    {
+        "question": "What language are you learning?",
+        "answer": "Python"
+    }
+]</code></pre>
+
+<h2>Process questions</h2>
+
+<pre><code>score = 0
+
+for question in questions:
+
+    answer = input(
+        question["question"] + " "
+    )
+
+    if answer.lower() == question["answer"].lower():
+
+        print("Correct!")
+        score += 1
+
+    else:
+
+        print("Wrong!")
+
+print(
+    f"Score: {score}/{len(questions)}"
+)</code></pre>
+
+<h2>Extensions</h2>
+
+<ul>
+
+<li>Add multiple-choice answers.</li>
+<li>Shuffle questions.</li>
+<li>Add categories.</li>
+<li>Track high scores.</li>
+<li>Save results to JSON.</li>
+
+</ul>
+
+<div class="page-nav">
+
+<button onclick="showPage('guessing')">
+<span>←</span>
+<span>Guessing Game</span>
+</button>
+
+<button onclick="showPage('todo')">
+<span>To-Do List</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     TODO
+======================================================= -->
+
+<section id="todo" class="page">
+
+<div class="eyebrow">
+PROJECT 04
+</div>
+
+<h1>To-Do List</h1>
+
+<p class="lead">
+Build a command-line application that lets users create and
+manage tasks.
+</p>
+
+<h2>Basic data model</h2>
+
+<pre><code>tasks = [
+    {
+        "title": "Learn Python",
+        "done": False
+    }
+]</code></pre>
+
+<h2>Adding a task</h2>
+
+<pre><code>title = input("Task: ")
+
+tasks.append({
+    "title": title,
+    "done": False
+})</code></pre>
+
+<h2>Displaying tasks</h2>
+
+<pre><code>for index, task in enumerate(tasks, 1):
+
+    status = "✓" if task["done"] else " "
+
+    print(
+        f"{index}. [{status}] "
+        f"{task['title']}"
+    )</code></pre>
+
+<h2>Features to implement</h2>
+
+<ul>
+
+<li>Add task</li>
+<li>Remove task</li>
+<li>Complete task</li>
+<li>List tasks</li>
+<li>Save tasks to JSON</li>
+<li>Load tasks when the program starts</li>
+
+</ul>
+
+<div class="page-nav">
+
+<button onclick="showPage('quiz')">
+<span>←</span>
+<span>Quiz</span>
+</button>
+
+<button onclick="showPage('expense')">
+<span>Expense Tracker</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     EXPENSE
+======================================================= -->
+
+<section id="expense" class="page">
+
+<div class="eyebrow">
+PROJECT 05
+</div>
+
+<h1>Expense Tracker</h1>
+
+<p class="lead">
+Build an application that records expenses and calculates
+spending totals.
+</p>
+
+<h2>Expense structure</h2>
+
+<pre><code>expense = {
+    "name": "Keyboard",
+    "amount": 2499,
+    "category": "Technology"
+}</code></pre>
+
+<h2>Total spending</h2>
+
+<pre><code>total = 0
+
+for expense in expenses:
+
+    total += expense["amount"]
+
+print(f"Total: ₹{total}")</code></pre>
+
+<h2>Possible features</h2>
+
+<ul>
+
+<li>Add expense</li>
+<li>Delete expense</li>
+<li>List expenses</li>
+<li>Filter by category</li>
+<li>Calculate monthly totals</li>
+<li>Save data as JSON</li>
+
+</ul>
+
+<div class="page-nav">
+
+<button onclick="showPage('todo')">
+<span>←</span>
+<span>To-Do List</span>
+</button>
+
+<button onclick="showPage('contacts')">
+<span>Contact Book</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CONTACTS
+======================================================= -->
+
+<section id="contacts" class="page">
+
+<div class="eyebrow">
+PROJECT 06
+</div>
+
+<h1>Contact Book</h1>
+
+<p class="lead">
+Create a small application for storing and searching contacts.
+</p>
+
+<h2>Contact data</h2>
+
+<pre><code>contact = {
+    "name": "Alex",
+    "phone": "1234567890",
+    "email": "alex@example.com"
+}</code></pre>
+
+<h2>Search</h2>
+
+<pre><code>search = input("Search: ")
+
+for contact in contacts:
+
+    if search.lower() in contact["name"].lower():
+
+        print(contact)</code></pre>
+
+<h2>Extensions</h2>
+
+<ul>
+
+<li>Edit contacts.</li>
+<li>Delete contacts.</li>
+<li>Search by email.</li>
+<li>Search by phone.</li>
+<li>Store everything in JSON.</li>
+
+</ul>
+
+<div class="page-nav">
+
+<button onclick="showPage('expense')">
+<span>←</span>
+<span>Expense Tracker</span>
+</button>
+
+<button onclick="showPage('organizer')">
+<span>File Organizer</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     ORGANIZER
+======================================================= -->
+
+<section id="organizer" class="page">
+
+<div class="eyebrow">
+PROJECT 07
+</div>
+
+<h1>File Organizer</h1>
+
+<p class="lead">
+Build a utility that automatically organizes files into
+folders based on their extensions.
+</p>
+
+<h2>Useful module</h2>
+
+<pre><code>from pathlib import Path</code></pre>
+
+<h2>Find files</h2>
+
+<pre><code>folder = Path("Downloads")
+
+for file in folder.iterdir():
+
+    print(file.name)</code></pre>
+
+<h2>Possible categories</h2>
+
+<pre><code>images
+documents
+videos
+audio
+archives
+other</code></pre>
+
+<h2>Challenge</h2>
+
+<p>
+Create folders automatically and move each file into the
+appropriate folder.
+</p>
+
+<div class="note">
+
+<strong>Be careful</strong>
+
+<p>
+When building real file-management tools, test on a temporary
+folder first. File-moving programs can modify your filesystem.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('contacts')">
+<span>←</span>
+<span>Contact Book</span>
+</button>
+
+<button onclick="showPage('final-project')">
+<span>Final Project</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     FINAL PROJECT
+======================================================= -->
+
+<section id="final-project" class="page">
+
+<div class="eyebrow">
+FINAL PROJECT
+</div>
+
+<h1>Build Something Real</h1>
+
+<p class="lead">
+The final project combines the concepts from the entire course
+into one larger application.
+</p>
+
+<h2>Project ideas</h2>
+
+<div class="project">
+
+<h3>Personal Productivity CLI</h3>
+
+<p>
+Build a command-line productivity application containing:
+</p>
+
+<ul>
+
+<li>Tasks</li>
+<li>Notes</li>
+<li>Calendar events</li>
+<li>Search</li>
+<li>JSON storage</li>
+<li>Error handling</li>
+<li>Configuration</li>
+
+</ul>
+
+</div>
+
+<div class="project">
+
+<h3>Inventory Manager</h3>
+
+<ul>
+
+<li>Add products</li>
+<li>Remove products</li>
+<li>Update quantities</li>
+<li>Search inventory</li>
+<li>Calculate inventory value</li>
+<li>Save inventory to JSON</li>
+
+</ul>
+
+</div>
+
+<div class="project">
+
+<h3>Command-Line Banking Simulator</h3>
+
+<ul>
+
+<li>Create accounts</li>
+<li>Deposit money</li>
+<li>Withdraw money</li>
+<li>View balance</li>
+<li>Transfer between accounts</li>
+<li>Handle invalid operations</li>
+
+</ul>
+
+</div>
+
+<h2>Final challenge</h2>
+
+<p>
+Build your project without copying a complete solution.
+Use the documentation whenever you get stuck.
+</p>
+
+<div class="note">
+
+<strong>
+The goal isn't perfection.
+</strong>
+
+<p>
+A project that is slightly messy but completely built teaches
+you more than a perfect project you copied line by line.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('organizer')">
+<span>←</span>
+<span>File Organizer</span>
+</button>
+
+<button onclick="showPage('practice')">
+<span>Practice</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     PRACTICE
+======================================================= -->
+
+<section id="practice" class="page">
+
+<div class="eyebrow">
+PRACTICE
+</div>
+
+<h1>Questions & Answers</h1>
+
+<p class="lead">
+Use these questions to check whether you understand the
+fundamentals.
+</p>
+
+<div class="question">
+
+<div class="question-title">
+1. What function prints text?
+</div>
+
+<div class="answer">
+<code>print()</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+2. What type is 42?
+</div>
+
+<div class="answer">
+<code>int</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+3. What type is "42"?
+</div>
+
+<div class="answer">
+<code>str</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+4. What does len() do?
+</div>
+
+<div class="answer">
+It returns the number of items or characters in an object that
+supports length.
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+5. What is the first index of a list?
+</div>
+
+<div class="answer">
+<code>0</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+6. Which keyword creates a function?
+</div>
+
+<div class="answer">
+<code>def</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+7. Which keyword exits a loop?
+</div>
+
+<div class="answer">
+<code>break</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+8. Which keyword skips the current loop iteration?
+</div>
+
+<div class="answer">
+<code>continue</code>
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+9. Which collection stores key-value pairs?
+</div>
+
+<div class="answer">
+A dictionary, or <code>dict</code>.
+</div>
+
+</div>
+
+<div class="question">
+
+<div class="question-title">
+10. Why use try/except?
+</div>
+
+<div class="answer">
+To handle exceptions that may occur while a program runs.
+</div>
+
+</div>
+
+<h2>Code challenge</h2>
+
+<p>
+What does this program output?
+</p>
+
+<pre><code>numbers = [1, 2, 3, 4, 5]
+
+total = 0
+
+for number in numbers:
+
+    if number % 2 == 0:
+
+        total += number
+
+print(total)</code></pre>
+
+<div class="question">
+
+<div class="question-title">
+Answer
+</div>
+
+<div class="answer">
+The output is <code>6</code>, because the program adds only
+the even numbers: 2 + 4.
+</div>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('final-project')">
+<span>←</span>
+<span>Final Project</span>
+</button>
+
+<button onclick="showPage('challenges')">
+<span>Challenges</span>
+<span>→</span>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =======================================================
+     CHALLENGES
+======================================================= -->
+
+<section id="challenges" class="page">
+
+<div class="eyebrow">
+PRACTICE
+</div>
+
+<h1>Challenges</h1>
+
+<p class="lead">
+Try these problems without looking at the solution first.
+</p>
+
+<h2>Challenge 01 — Even numbers</h2>
+
+<p>
+Print every even number from 1 through 100.
+</p>
+
+<h2>Challenge 02 — Word counter</h2>
+
+<p>
+Ask the user for a sentence and count how many words it contains.
+</p>
+
+<h2>Challenge 03 — Maximum number</h2>
+
+<p>
+Given a list of numbers, find the largest value without using
+<code>max()</code>.
+</p>
+
+<h2>Challenge 04 — Palindrome</h2>
+
+<p>
+Check whether a word reads the same forwards and backwards.
+</p>
+
+<pre><code>word = "level"</code></pre>
+
+<h2>Challenge 05 — Password checker</h2>
+
+<p>
+Create a function that checks whether a password satisfies
+several rules.
+</p>
+
+<ul>
+
+<li>Minimum length</li>
+<li>Contains a number</li>
+<li>Contains uppercase text</li>
+<li>Contains lowercase text</li>
+
+</ul>
+
+<h2>Challenge 06 — Shopping cart</h2>
+
+<p>
+Create a shopping cart using a list of dictionaries.
+Calculate the subtotal and final total.
+</p>
+
+<h2>Challenge 07 — JSON database</h2>
+
+<p>
+Create a small JSON-based database for storing users.
+Implement:
+</p>
+
+<ul>
+
+<li>Create</li>
+<li>Read</li>
+<li>Update</li>
+<li>Delete</li>
+<li>Search</li>
+
+</ul>
+
+<div class="note">
+
+<strong>You've finished the course when...</strong>
+
+<p>
+You can look at a new programming problem, break it into
+smaller pieces, search the documentation when necessary,
+and build a working solution yourself.
+</p>
+
+</div>
+
+<div class="page-nav">
+
+<button onclick="showPage('practice')">
+<span>←</span>
+<span>Questions</span>
+</button>
+
+<button onclick="showPage('intro')">
+<span>Back to Start</span>
+<span>↗</span>
+</button>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =======================================================
+     JAVASCRIPT
+======================================================= -->
+
+<script>
+
+function showPage(pageId) {
+
+    const target = document.getElementById(pageId);
+
+    if (!target) {
+        console.warn("Page does not exist:", pageId);
+        return;
+    }
+
+
+    /*
+       Hide every page
+    */
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    /*
+       Show selected page
+    */
+
+    target.classList.add("active");
+
+
+    /*
+       Update sidebar
+    */
+
+    document
+        .querySelectorAll(".sidebar button")
+        .forEach(button => {
+
+            button.classList.remove("active");
+
+        });
+
+
+    const activeButton =
+        document.querySelector(
+            `.sidebar button[data-page="${pageId}"]`
+        );
+
+
+    if (activeButton) {
+
+        activeButton.classList.add("active");
+
+
+        /*
+           On mobile, make the active topic visible
+        */
+
+        if (window.innerWidth <= 750) {
+
+            activeButton.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+
+        }
+
+    }
+
+
+    /*
+       Reset document scroll
+    */
+
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant"
+    });
+
+}
+
+
+/*
+   Keyboard shortcut:
+   Press "/" to focus search.
+*/
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "/" &&
+            document.activeElement.tagName !== "INPUT"
+        ) {
+
+            event.preventDefault();
+
+            alert(
+                "Search functionality can be connected here."
+            );
+
+        }
+
+    }
+);
+
+
+/*
+   Make sure the first page is active.
+*/
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        showPage("intro");
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```
